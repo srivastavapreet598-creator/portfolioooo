@@ -1,10 +1,11 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { Poppins } from "next/font/google";
+import Image from "next/image";
 
 const poppins = Poppins({ weight: ["400", "600", "700"], subsets: ["latin"] });
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -14,12 +15,12 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: { 
     opacity: 1, 
     y: 0, 
-    transition: { type: "spring", stiffness: 100, damping: 20 }
+    transition: { type: "spring" as const, stiffness: 100, damping: 20 }
   },
 };
 
@@ -49,13 +50,13 @@ const certificates = [
   },
 ];
 
-const certItemVariants = {
+const certItemVariants: Variants = {
   hidden: { opacity: 0, y: 40, scale: 0.95 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { type: "spring", stiffness: 100, damping: 20 },
+    transition: { type: "spring" as const, stiffness: 100, damping: 20 },
   },
 };
 
@@ -73,10 +74,11 @@ export default function About() {
         >
           {/* Photo Area - Reduced size and properly aligned */}
           <motion.div variants={itemVariants} className="w-full max-w-xs shrink-0 relative aspect-[4/5] rounded-[2rem] overflow-hidden bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl flex items-center justify-center">
-            <img 
+            <Image 
               src="/sequence/profilee.jpg" 
               alt="Preet Srivastava Portfolio Photo" 
-              className="absolute inset-0 w-full h-full object-cover z-10" 
+              fill
+              className="object-cover z-10" 
             />
           </motion.div>
 
@@ -155,10 +157,11 @@ export default function About() {
               >
                 {/* Certificate Image */}
                 <div className="relative aspect-[4/3] overflow-hidden bg-white/[0.02]">
-                  <img
+                  <Image
                     src={cert.image}
                     alt={cert.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   {/* Subtle overlay gradient */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent opacity-60" />

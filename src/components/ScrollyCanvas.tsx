@@ -9,6 +9,9 @@ export default function ScrollyCanvas({ onProgress }: { onProgress?: (p: number)
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [images, setImages] = useState<HTMLImageElement[]>([]);
+  // Use a ref for onProgress so we don't re-run the preload effect when the callback changes
+  const onProgressRef = useRef(onProgress);
+  onProgressRef.current = onProgress;
 
   // Preload images
   useEffect(() => {
@@ -22,7 +25,7 @@ export default function ScrollyCanvas({ onProgress }: { onProgress?: (p: number)
       img.src = `/sequence/frame_${frameNumber}_delay-0.066s.webp`;
       img.onload = () => {
         loadedCount++;
-        onProgress?.(Math.round((loadedCount / FRAME_COUNT) * 100));
+        onProgressRef.current?.(Math.round((loadedCount / FRAME_COUNT) * 100));
         if (loadedCount === FRAME_COUNT) {
           setImages(preloadedImages);
           // Draw the first frame immediately when loaded
@@ -34,7 +37,7 @@ export default function ScrollyCanvas({ onProgress }: { onProgress?: (p: number)
       };
       preloadedImages.push(img);
     }
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
